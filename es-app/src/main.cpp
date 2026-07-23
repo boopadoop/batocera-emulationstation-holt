@@ -679,8 +679,9 @@ int main(int argc, char* argv[])
 			{
 				TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
 
-				if (event.type == SDL_QUIT)
-					running = false;
+				if (Utils::Platform::ExitRequest::user == 1) {
+				  running = false;
+				}
 			} 
 			while(SDL_PollEvent(&event));
 
